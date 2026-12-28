@@ -55,7 +55,8 @@ class ContributionStatistics(unittest.TestCase):
             'target': {'history': {'nodes': [{'messageHeadline': 'private-detail-sentinel'}]}}
         }
         retired = ['recent-commits.md', 'activity-cn.svg', 'activity-cn-mobile.svg',
-                   'activity-en.svg', 'activity-en-mobile.svg']
+                   'activity-en.svg', 'activity-en-mobile.svg',
+                   'trend-cn.svg', 'trend-cn-mobile.svg', 'trend-en.svg', 'trend-en-mobile.svg']
         for refresh in (False, True):
             with self.subTest(refresh=refresh), tempfile.TemporaryDirectory() as directory:
                 module = self.load()

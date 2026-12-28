@@ -20,14 +20,11 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'assets' / 'deep-space'
 BG, INK, SOFT, DIM, GOLD, VIOLET, LINE = '#f8faff', '#263653', '#536681', '#64748b', '#a15336', '#6d58a4', '#dce4f1'
 BLUE, MINT, CLOUD, LAVENDER = '#46679f', '#397b72', '#e7eef9', '#b9a9df'
-FEATURED = ['SSR-ResourceHub', 'anyheap-2025', 'feishu-codex-local-agent']
+FEATURED = ['SSR-ResourceHub', 'AnyHeap', 'feishu-codex-local-agent']
 PROJECTS = [
-    ('SSR-ResourceHub', 'SSR × SEO', 'Vue / Nuxt / Nest', '用 Nuxt 与 Nest，探索资源平台的 SSR 与 SEO。', 'A resource platform built with Nuxt and Nest.'),
-    ('anyheap-2025', 'REAL-TIME × COLLABORATION', 'TypeScript / WebSocket', '重做物料拖拽与实时协同，让操作保持同步。', 'Draggable materials. Shared work. Synced updates.'),
-    ('feishubot', 'FEISHU × CODEX', 'TypeScript / Bot', '在飞书发起 Codex 任务，连接本地开发流程。', 'Start Codex tasks from Feishu conversations.'),
-    ('DRSP-client', 'HEALTH × INSIGHT', 'JavaScript / Mini Program', '读懂配料表，让过敏源清晰可见。', 'Make ingredient labels and allergens clear.'),
-    ('Mlysl-UI', 'COMPONENTS × CRAFT', 'TypeScript / Vue', '将界面细节，沉淀为可复用的组件。', 'Thoughtful interfaces, reusable components.'),
-    ('FrontMidPlatform', 'PRODUCT × ENGINEERING', 'Vue', '用前端工程，连接产品与复杂系统。', 'Connecting products and complex systems.'),
+    ('SSR-ResourceHub', 'SSR × SEO', 'Vue / Nuxt / Nest', '用服务端渲染改善资源平台的搜索可见性。', 'A resource platform exploring SSR for SEO.'),
+    ('AnyHeap', 'REAL-TIME × COLLABORATION', 'React / TypeScript / WebSocket', '从拖拽画布到多人协同白板，两个版本可独立运行。', 'A canvas and its collaborative whiteboard remake.'),
+    ('Feishu Codex', 'FEISHU × CODEX', 'TypeScript / Bot', '在飞书对话中发起本地 Codex 开发任务。', 'Start local Codex tasks from Feishu chats.'),
 ]
 
 
@@ -226,7 +223,7 @@ def atlas(data, mobile=False):
     days = [d for week in cal['weeks'] for d in week['contributionDays']]
     stats = streaks(days)
     repositories = user['repositories']['nodes']
-    content = text(28, 35, '02 / CONTRIBUTION ATLAS', 11, BLUE, extra='class="mono" letter-spacing="1.5"')
+    content = text(28, 35, '03 / PUBLIC CONTRIBUTIONS', 11, BLUE, extra='class="mono" letter-spacing="1.5"')
     content += text(28, 76, 'A year of building.', 29 if mobile else 34, extra='class="serif" font-style="italic"')
     content += text(28, 105, days[0]['date']+' — '+days[-1]['date'], 12, SOFT, extra='class="mono"')
     for i, (number, label) in enumerate([(len(repositories),'PUBLIC ORIGINAL REPOS'),(user['followers']['totalCount'],'FOLLOWERS'),(sum(r['stargazerCount'] for r in repositories),'REPOSITORY STARS'),(user['createdAt'][:4],'SINCE')]):
@@ -269,78 +266,41 @@ def atlas(data, mobile=False):
 
 
 def languages(data, lang, mobile=False):
-    w,h=(440,410) if mobile else (846,302)
-    totals=defaultdict(int)
+    w, h = (440, 305) if mobile else (846, 280)
+    totals = defaultdict(int)
     for repo in data['user']['repositories']['nodes']:
         if repo['name'] in FEATURED:
             for edge in repo['languages']['edges']:
-                totals[edge['node']['name']]+=edge['size']
-    total=sum(totals.values())
-    categories=[(name,totals.get(name,0)) for name in ['TypeScript','Vue','JavaScript']]
-    categories.append(('Other',total-sum(v for _,v in categories)))
-    colors=[BLUE,'#a797cf','#83bcb1','#d2dcec']
-    content=text(28,36,'03 / LANGUAGE SPECTRUM',11,BLUE,extra='class="mono" letter-spacing="1"')
-    content+=text(28,76,'The code behind the projects.',23 if mobile else 31,extra='class="serif" font-style="italic"')
-    content+=text(28,107,'精选项目 · 按代码体积' if lang=='cn' else 'Selected repositories · by code size',13,SOFT)
-    cx,cy=(112,208) if mobile else (470,173)
-    radius=68
-    content+=f'<circle cx="{cx}" cy="{cy}" r="{radius}" fill="none" stroke="{CLOUD}" stroke-width="12"/>'
-    offset=0
-    for (_,value),color in zip(categories,colors):
-        fraction=value/total if total else 0
-        circumference=2*math.pi*radius
-        content+=f'<circle cx="{cx}" cy="{cy}" r="{radius}" fill="none" stroke="{color}" stroke-width="12" stroke-dasharray="{fraction*circumference:.3f} {circumference:.3f}" stroke-dashoffset="{-offset*circumference:.3f}" transform="rotate(-130 {cx} {cy})"/>'
-        offset+=fraction
-    content+=text(cx,cy-7,'TypeScript',11,SOFT,extra='class="mono" text-anchor="middle"')
-    content+=text(cx,cy+28,f'{100*totals.get("TypeScript",0)/total:.1f}%' if total else '—',32,extra='class="serif" text-anchor="middle"')
-    lx,ly=(222,166) if mobile else (586,128)
-    for i,((name,value),color) in enumerate(zip(categories,colors)):
-        y=ly+i*29
-        content+=f'<circle cx="{lx}" cy="{y-4}" r="3" fill="{color}"/>'
-        content+=text(lx+11,y,name,12,SOFT,extra='class="mono"')
-        content+=text(w-28,y,f'{value/total*100:.1f}%' if total else '—',12,extra='class="mono" text-anchor="end"')
-    y=320 if mobile else 158
-    x=28
-    if not mobile:
-        content+=text(x,y,'Different tools.',24)
-        content+=text(x,y+35,'One working product.',26,VIOLET,extra='class="serif" font-style="italic"')
-    else:
-        content+=text(x,y,'Different tools. One working product.',21,VIOLET,extra='class="serif" font-style="italic"')
-    content+=text(28,h-43,'SSR-ResourceHub / anyheap-2025 /',10,DIM,extra='class="mono"')
-    content+=text(28,h-24,'feishu-codex-local-agent',10,DIM,extra='class="mono"')
-    svg('languages-'+lang+('-mobile' if mobile else ''),w,h,'精选项目语言分布 / Selected project languages',content)
-
-
-def contribution_trend(data, lang, mobile=False):
-    w, h = (440, 255) if mobile else (846, 265)
-    days = [d for week in data['user']['contributionsCollection']['contributionCalendar']['weeks']
-            for d in week['contributionDays']][-30:]
-    ceiling = max(1, max(d['contributionCount'] for d in days))
-    content = text(28, 34, 'LAST 30 DAYS / DAILY CONTRIBUTIONS', 10, BLUE, extra='class="mono"')
-    content += text(28, 71, '最近 30 天的贡献' if lang == 'cn' else 'Recent contribution activity', 23)
-    left, right, top, bottom = 44, w-28, 106, h-49
-    for tick in (0, ceiling):
-        y = bottom-tick/ceiling*(bottom-top)
-        content += f'<path d="M{left} {y}H{right}" stroke="{LINE}" stroke-dasharray="3 5"/>'
-        content += text(28, y+4, tick, 10, DIM, extra='class="mono" text-anchor="end"')
-    points = [(left+i*(right-left)/(len(days)-1), bottom-d['contributionCount']/ceiling*(bottom-top))
-              for i, d in enumerate(days)]
-    coords = ' '.join(f'{x:.2f},{y:.2f}' for x,y in points)
-    content += f'<polygon points="{left},{bottom} {coords} {right},{bottom}" fill="{CLOUD}" opacity=".7"/>'
-    content += f'<polyline points="{coords}" fill="none" stroke="{BLUE}" stroke-width="2" stroke-linejoin="round"/>'
-    for (x,y),d in zip(points,days):
-        if d['contributionCount']:
-            content += f'<circle cx="{x:.2f}" cy="{y:.2f}" r="3" fill="{VIOLET}" stroke="{BG}"/>'
-    for i, anchor in [(0,'start'), (len(days)-1,'end')]:
-        content += text(points[i][0], h-23, days[i]['date'], 10, DIM, extra=f'class="mono" text-anchor="{anchor}"')
-    title = '最近 30 天每日贡献 / Last 30 days of GitHub contributions'
-    svg('trend-'+lang+('-mobile' if mobile else ''), w, h, title, content,
-        f'{sum(d["contributionCount"] for d in days)} contributions across {days[0]["date"]} to {days[-1]["date"]}; GitHub contribution-calendar counts.')
+                totals[edge['node']['name']] += edge['size']
+    total = sum(totals.values())
+    categories = [(name, totals.pop(name, 0)) for name in ('TypeScript', 'Vue', 'JavaScript')]
+    categories.append(('其他' if lang == 'cn' else 'Other', sum(totals.values())))
+    title = '精选项目的语言分布 · 按代码字节数' if lang == 'cn' else 'Languages in selected projects · by bytes'
+    content = text(28, 34, '02 / PROJECT LANGUAGES', 11, BLUE, extra='class="mono" letter-spacing="1"')
+    content += text(28, 69, title, 17 if mobile else 21)
+    left, width = 134, w - 226
+    for i, (name, value) in enumerate(categories):
+        y = 102 + i * 35
+        content += text(28, y + 5, name, 14, SOFT, extra='class="mono"')
+        fraction = value / total if total else 0
+        length = width * fraction
+        content += f'<rect x="{left}" y="{y-6}" width="{width}" height="12" fill="{CLOUD}"/>'
+        if length:
+            r = min(4, length)
+            content += (f'<path d="M{left} {y-6}h{length-r}q{r} 0 {r} {r}v{12-2*r}'
+                        f'q0 {r} {-r} {r}H{left}Z" fill="#3867b3"/>')
+        label = f'{fraction:.1%}' if total else '—'
+        content += text(w-28, y+5, label, 14, extra='class="mono" text-anchor="end"')
+    content += line(234, w, 28)
+    groups = [FEATURED[:2], FEATURED[2:]] if mobile else [FEATURED]
+    for i, group in enumerate(groups):
+        content += text(28, 259 + 21*i, ' / '.join(group), 12, SOFT, extra='class="mono"')
+    svg('languages-'+lang+('-mobile' if mobile else ''), w, h, title, content)
 
 
 def projects(lang, mobile=False):
     w,h=(440,215) if mobile else (846,205)
-    for i,(name,category,stack,cn,en) in enumerate(PROJECTS[:3]):
+    for i,(name,category,stack,cn,en) in enumerate(PROJECTS):
         accent=[BLUE,VIOLET,MINT][i]
         content=f'<rect x="1" y="19" width="4" height="{h-38}" rx="2" fill="{accent}" opacity=".65"/>'
         content+=text(26,35,chr(65+i)+' / '+category,10,accent,extra='class="mono" letter-spacing=".7"')
@@ -407,13 +367,14 @@ def main():
     args=parser.parse_args()
     OUT.mkdir(parents=True,exist_ok=True)
     snapshot=OUT/'data.json'
-    data=refresh() if args.refresh else json.loads(snapshot.read_text())
+    data=refresh() if args.refresh else json.loads(snapshot.read_text(encoding='utf-8'))
     # Also retire legacy details when rendering an older snapshot offline.
     data.pop('commits', None)
     for repo in data['user']['repositories']['nodes']:
         repo.pop('defaultBranchRef', None)
     for name in ('activity-cn.svg', 'activity-cn-mobile.svg', 'activity-en.svg',
-                 'activity-en-mobile.svg', 'recent-commits.md', 'tag-website.svg'):
+                 'activity-en-mobile.svg', 'recent-commits.md', 'tag-website.svg',
+                 'trend-cn.svg', 'trend-cn-mobile.svg', 'trend-en.svg', 'trend-en-mobile.svg'):
         (OUT / name).unlink(missing_ok=True)
     snapshot.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     for mobile in (False,True):
@@ -423,7 +384,6 @@ def main():
         for lang in ('cn','en'):
             flow(lang,mobile)
             languages(data,lang,mobile)
-            contribution_trend(data,lang,mobile)
             projects(lang,mobile)
     badges(data)
     print(f"Rendered {len(list(OUT.glob('*.svg')))} SVGs from public data dated {data['updated']}")
