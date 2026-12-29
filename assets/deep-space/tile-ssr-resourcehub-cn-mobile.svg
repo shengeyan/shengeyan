@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xhtml="http://www.w3.org/1999/xhtml" width="144" height="144" viewBox="0 0 144 144" role="img" aria-labelledby="title desc">
+<title id="title">SSR-ResourceHub</title><desc id="desc">服务端渲染的资源平台 · Vue · Nuxt · NestJS</desc>
+<style>text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans CJK SC','Microsoft YaHei',sans-serif}.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}.serif{font-family:Georgia,'Times New Roman',serif}</style>
+<rect x="1" y="1" width="142" height="142" rx="14" fill="#eaf2ff"/><g transform="translate(33.839999999999996 13) scale(0.53)"><circle cx="68" cy="64" r="60" fill="#c9dfff"/>
+    <g transform="rotate(-10 64 63)">
+      <rect x="23" y="25" width="88" height="81" rx="12" fill="#2456ad"/>
+      <rect x="23" y="25" width="88" height="76" rx="12" fill="#fff"/>
+      <path d="M23 43v-6a12 12 0 0 1 12-12h64a12 12 0 0 1 12 12v6Z" fill="#4078e8"/>
+      <path d="M34 34h1m7 0h1m7 0h1" stroke="white" stroke-width="4" stroke-linecap="round"/>
+      <rect x="34" y="53" width="28" height="19" rx="4" fill="#ffca54"/>
+      <path d="M36 81h32m-32 9h21" stroke="#aecbff" stroke-width="5" stroke-linecap="round"/>
+    </g>
+    <path d="M108 89l21 19" stroke="#163f87" stroke-width="12" stroke-linecap="round"/>
+    <circle cx="94" cy="76" r="23" fill="#d6f4ff" stroke="#255dcd" stroke-width="8"/>
+    <path d="M82 74q2-9 11-10" fill="none" stroke="white" stroke-width="5" stroke-linecap="round"/>
+    <path d="M123 13q2 12 13 14-11 2-13 14-2-12-13-14 11-2 13-14" fill="#f6a500"/></g><text x="72" y="103" fill="#19253b" font-size="14" font-family="sans-serif" text-anchor="middle" font-weight="600" letter-spacing="-.4">SSR-ResourceHub</text><text x="72" y="126" fill="#3b4a61" font-size="12" font-family="sans-serif" text-anchor="middle">服务端渲染的资源平台</text></svg>

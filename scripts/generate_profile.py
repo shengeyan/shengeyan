@@ -21,13 +21,14 @@ OUT = ROOT / 'assets' / 'deep-space'
 BG, INK, SOFT, DIM, GOLD, VIOLET, LINE = '#f8faff', '#263653', '#536681', '#64748b', '#a15336', '#6d58a4', '#dce4f1'
 BLUE, CLOUD, LAVENDER = '#46679f', '#e7eef9', '#b9a9df'
 FEATURED = ['SSR-ResourceHub', 'AnyHeap', 'feishu-codex-local-agent']
+# Repository slug, display name, stack, surface, accent, short CN/EN descriptions.
 PROJECTS = [
-    ('SSR-ResourceHub', 'Vue  ·  Nuxt  ·  NestJS', '#eaf2ff', '#224e94',
-     '用服务端渲染，让搜索引擎更容易找到资源。', 'Server-rendered pages make resources easier to find.'),
-    ('AnyHeap', 'React  ·  TypeScript  ·  WebSocket', '#f2edff', '#59359a',
-     '在同一块白板上拖动素材，实时看到彼此的修改。', 'Move items together on a shared canvas in real time.'),
-    ('Feishu Codex', 'TypeScript  ·  Codex', '#e1f6ef', '#095f50',
-     '在飞书里发条消息，让本地 Codex 开始写代码。', 'Start a local Codex task with a message in Feishu.'),
+    ('SSR-ResourceHub', 'SSR-ResourceHub', 'Vue · Nuxt · NestJS', '#eaf2ff', '#224e94',
+     '服务端渲染的资源平台', 'SSR resource hub'),
+    ('AnyHeap', 'AnyHeap', 'React · TypeScript · WebSocket', '#f2edff', '#59359a',
+     '多人实时协作白板', 'Shared whiteboard'),
+    ('feishu-codex-local-agent', 'Feishu Codex', 'TypeScript · Codex', '#e1f6ef', '#095f50',
+     '在飞书发起编程任务', 'Code from Feishu'),
 ]
 
 
@@ -304,9 +305,9 @@ def languages(data, lang, mobile=False):
 
 
 # Each illustration uses a 144 × 128 canvas shared by both sizes and languages.
-PROJECT_ART = [
+PROJECT_ART = {
     # A search lens over an indexed page.
-    '''<circle cx="68" cy="64" r="60" fill="#c9dfff"/>
+    'SSR-ResourceHub': '''<circle cx="68" cy="64" r="60" fill="#c9dfff"/>
     <g transform="rotate(-10 64 63)">
       <rect x="23" y="25" width="88" height="81" rx="12" fill="#2456ad"/>
       <rect x="23" y="25" width="88" height="76" rx="12" fill="#fff"/>
@@ -320,7 +321,7 @@ PROJECT_ART = [
     <path d="M82 74q2-9 11-10" fill="none" stroke="white" stroke-width="5" stroke-linecap="round"/>
     <path d="M123 13q2 12 13 14-11 2-13 14-2-12-13-14 11-2 13-14" fill="#f6a500"/>''',
     # Two collaborators moving shapes on a whiteboard.
-    '''<path d="M72 13C99-9 132 16 125 44c29 18 12 58-16 57-10 33-55 32-65 5C9 113-7 72 16 52 4 18 46-4 72 13" fill="#dfd1ff"/>
+    'AnyHeap': '''<path d="M72 13C99-9 132 16 125 44c29 18 12 58-16 57-10 33-55 32-65 5C9 113-7 72 16 52 4 18 46-4 72 13" fill="#dfd1ff"/>
     <g transform="rotate(7 72 64)">
       <rect x="28" y="30" width="89" height="75" rx="13" fill="#9470e2"/>
       <rect x="28" y="25" width="89" height="75" rx="13" fill="white"/>
@@ -332,7 +333,7 @@ PROJECT_ART = [
       <path d="M92 70l12 44 9-15 20-3Z" fill="#6035be"/>
     </g>''',
     # A chat bubble and a local terminal.
-    '''<rect x="16" y="9" width="112" height="110" rx="38" fill="#b5e9db" transform="rotate(-14 72 64)"/>
+    'feishu-codex-local-agent': '''<rect x="16" y="9" width="112" height="110" rx="38" fill="#b5e9db" transform="rotate(-14 72 64)"/>
     <g transform="rotate(-7 57 45)">
       <path d="M26 15h56q14 0 14 14v27q0 14-14 14H48L24 86V70Q10 70 10 56V30Q10 15 26 15" fill="#118573"/>
       <path d="M29 35h45M29 48h25" fill="none" stroke="white" stroke-width="6" stroke-linecap="round"/>
@@ -343,28 +344,35 @@ PROJECT_ART = [
       <path d="M73 65l12 11-12 11m20 0h19" stroke="#147464" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
     </g>
     <path d="M117 9q2 13 14 15-12 2-14 15-2-13-14-15 12-2 14-15" fill="#efa300"/>''',
-]
+}
 
 
 def projects(lang, mobile=False):
-    w, h = (440, 146) if mobile else (846, 156)
-    for i, (name, stack, surface, accent, cn, en) in enumerate(PROJECTS):
+    side = 144 if mobile else 300
+    center = side // 2
+    middle = 'text-anchor="middle"'
+    for slug, name, stack, surface, accent, cn, en in PROJECTS:
         summary = cn if lang == 'cn' else en
-        art = 'translate(14 20) scale(.54)' if mobile else 'translate(20 14)'
-        x = 103 if mobile else 190
-        arrow_x, arrow_y = (w-40, 53) if mobile else (w-55, 78)
-        content = f'<rect y="4" width="{w}" height="{h-8}" rx="26" fill="{surface}"/>'
-        content += f'<g transform="{art}">{PROJECT_ART[i]}</g>'
-        content += text(x, 55 if mobile else 56, name, 25 if mobile else 29, '#1b2536',
-                        extra='font-weight="600" letter-spacing="-.6"')
-        content += text(22 if mobile else x, 117 if mobile else 88, summary, 16 if mobile else 17, '#37445a')
-        content += text(x, 80 if mobile else 121, stack, 14, accent, extra='font-weight="500"')
-        content += f'''<g transform="translate({arrow_x} {arrow_y})">
-        <circle r="{19 if mobile else 23}" fill="white" fill-opacity=".8"/>
-        <path d="M-7 7L7-7M-6-7H7V6" stroke="{accent}" stroke-width="2.2" fill="none"
-              stroke-linecap="round" stroke-linejoin="round"/></g>'''
-        svg(f'project-{i+1}-{lang}' + ('-mobile' if mobile else ''), w, h, name, content,
-            f'{summary} {stack}', frame=False)
+        art = PROJECT_ART.get(slug)
+        if not art:
+            art = f'<circle cx="72" cy="64" r="56" fill="white"/>'
+            art += text(72, 85, name[:1], 64, accent, extra=middle)
+        scale = .53 if mobile else 1
+        inset = 1 if mobile else 4
+        size = side - 2 * inset
+        content = f'<rect x="{inset}" y="{inset}" width="{size}" height="{size}" rx="{side//10}" fill="{surface}"/>'
+        content += f'<g transform="translate({center-72*scale} {13 if mobile else 24}) scale({scale})">{art}</g>'
+        content += text(center, 103 if mobile else 190, name, 14 if mobile else 26, '#19253b',
+                        extra=middle+' font-weight="600" letter-spacing="-.4"')
+        content += text(center, 126 if mobile else 221, summary, 12 if mobile else 17, '#3b4a61', extra=middle)
+        if not mobile:
+            content += text(center, 266, stack, 15, accent, extra=middle+' font-weight="500"')
+            content += f'''<g transform="translate(261 39)">
+            <circle r="18" fill="white" fill-opacity=".78"/>
+            <path d="M-6 6L6-6M-5-6H6V5" stroke="{accent}" stroke-width="2" fill="none"
+                  stroke-linecap="round" stroke-linejoin="round"/></g>'''
+        filename = f'tile-{slug.lower()}-{lang}' + ('-mobile' if mobile else '')
+        svg(filename, side, side, name, content, f'{summary} · {stack}', frame=False)
 
 
 def footer(mobile=False):

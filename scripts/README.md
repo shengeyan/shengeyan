@@ -13,6 +13,6 @@ The workflow is scheduled daily at 01:00 UTC (09:00 Asia/Shanghai). It also runs
 
 ## Layout and validation
 
-Both READMEs use native links around desktop/mobile project images, since links inside image SVGs are not clickable. Contact details are published once near the top. The hero uses native SVG motion with a reduced-motion fallback. Legacy wave artwork is retained for compatibility.
+Both READMEs use one native link per square tile. Keep the links in the same centered paragraph, each at `width="32%"`, so a fourth tile wraps onto the next row. To add a project, append its repository slug, title, stack, colors and two short captions to `PROJECTS`, then copy a tile link in both READMEs and update its URL, lowercase slug and alt text. Add an optional 144 × 128 illustration to `PROJECT_ART` by repository slug; otherwise the tile shows its initial. Regenerate the assets and run the tests. The narrow layout omits the tech stack. Contact details are published once near the top. The hero uses native SVG motion with a reduced-motion fallback. Legacy wave artwork is retained for compatibility.
 
 Run `python3 -m unittest discover -s tests -v`. The workflow also parses every generated SVG as XML.

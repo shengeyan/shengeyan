@@ -19,6 +19,27 @@ class ContributionStatistics(unittest.TestCase):
         spec.loader.exec_module(module)
         return module
 
+    def test_project_tiles_match_both_readmes_and_support_new_projects(self):
+        import xml.etree.ElementTree as ET
+
+        module = self.load()
+        with tempfile.TemporaryDirectory() as directory:
+            module.OUT = Path(directory)
+            for lang, page in [('cn', 'README.md'), ('en', 'README.en.md')]:
+                readme = (ROOT / page).read_text(encoding='utf-8')
+                for mobile in (False, True):
+                    module.projects(lang, mobile)
+                    for slug, name, *_ in module.PROJECTS:
+                        filename = f'tile-{slug.lower()}-{lang}' + ('-mobile' if mobile else '') + '.svg'
+                        self.assertIn(f'https://github.com/shengeyan/{slug}"', readme)
+                        self.assertIn(f'./assets/deep-space/{filename}"', readme)
+                        tile = ET.parse(module.OUT / filename).getroot()
+                        self.assertEqual(tile.get('width'), tile.get('height'))
+                        self.assertEqual(tile.findtext('{*}title'), name)
+            module.PROJECTS.append(('demo', 'Demo', 'Test', '#fff', '#000', '示例', 'Example'))
+            module.projects('cn')
+            self.assertTrue((module.OUT / 'tile-demo-cn.svg').exists())
+
     def test_no_activity_returns_zero_streaks(self):
         stats = self.load().streaks([
             {'date': '2026-10-18', 'contributionCount': 0},

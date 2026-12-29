@@ -15,26 +15,11 @@
 
 ## 01 / 项目精选
 
-<a href="https://github.com/shengeyan/SSR-ResourceHub">
-  <picture>
-    <source media="(max-width: 600px)" srcset="./assets/deep-space/project-1-cn-mobile.svg" />
-    <img src="./assets/deep-space/project-1-cn.svg" alt="SSR-ResourceHub：用 Nuxt 和 Nest 构建资源平台，探索服务端渲染对 SEO 的影响。" width="100%" />
-  </picture>
-</a>
-
-<a href="https://github.com/shengeyan/AnyHeap">
-  <picture>
-    <source media="(max-width: 600px)" srcset="./assets/deep-space/project-2-cn-mobile.svg" />
-    <img src="./assets/deep-space/project-2-cn.svg" alt="AnyHeap：从拖拽画布到多人协同白板，原版和 2025 重制版可独立运行。" width="100%" />
-  </picture>
-</a>
-
-<a href="https://github.com/shengeyan/feishu-codex-local-agent">
-  <picture>
-    <source media="(max-width: 600px)" srcset="./assets/deep-space/project-3-cn-mobile.svg" />
-    <img src="./assets/deep-space/project-3-cn.svg" alt="Feishu Codex：从飞书对话发起本地 Codex 开发任务。" width="100%" />
-  </picture>
-</a>
+<p align="center">
+  <a href="https://github.com/shengeyan/SSR-ResourceHub"><picture><source media="(max-width: 900px)" srcset="./assets/deep-space/tile-ssr-resourcehub-cn-mobile.svg" /><img src="./assets/deep-space/tile-ssr-resourcehub-cn.svg" alt="SSR-ResourceHub：用 Nuxt 和 Nest 构建资源平台，探索服务端渲染对 SEO 的影响。" width="32%" /></picture></a>
+  <a href="https://github.com/shengeyan/AnyHeap"><picture><source media="(max-width: 900px)" srcset="./assets/deep-space/tile-anyheap-cn-mobile.svg" /><img src="./assets/deep-space/tile-anyheap-cn.svg" alt="AnyHeap：从拖拽画布到多人协同白板，原版和 2025 重制版可独立运行。" width="32%" /></picture></a>
+  <a href="https://github.com/shengeyan/feishu-codex-local-agent"><picture><source media="(max-width: 900px)" srcset="./assets/deep-space/tile-feishu-codex-local-agent-cn-mobile.svg" /><img src="./assets/deep-space/tile-feishu-codex-local-agent-cn.svg" alt="Feishu Codex：从飞书对话发起本地 Codex 开发任务。" width="32%" /></picture></a>
+</p>
 
 ### 其他作品
 

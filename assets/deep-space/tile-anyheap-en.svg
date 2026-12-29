@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xhtml="http://www.w3.org/1999/xhtml" width="300" height="300" viewBox="0 0 300 300" role="img" aria-labelledby="title desc">
+<title id="title">AnyHeap</title><desc id="desc">Shared whiteboard · React · TypeScript · WebSocket</desc>
+<style>text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans CJK SC','Microsoft YaHei',sans-serif}.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}.serif{font-family:Georgia,'Times New Roman',serif}</style>
+<rect x="4" y="4" width="292" height="292" rx="30" fill="#f2edff"/><g transform="translate(78 24) scale(1)"><path d="M72 13C99-9 132 16 125 44c29 18 12 58-16 57-10 33-55 32-65 5C9 113-7 72 16 52 4 18 46-4 72 13" fill="#dfd1ff"/>
+    <g transform="rotate(7 72 64)">
+      <rect x="28" y="30" width="89" height="75" rx="13" fill="#9470e2"/>
+      <rect x="28" y="25" width="89" height="75" rx="13" fill="white"/>
+      <circle cx="87" cy="66" r="20" fill="#ff916d"/>
+      <path d="M40 78Q55 49 68 55t-8 15q-9 3 4-21" stroke="#7850cc" stroke-width="5" stroke-linecap="round" fill="none"/>
+    </g>
+    <g stroke="white" stroke-width="3" stroke-linejoin="round">
+      <path d="M13 12l10 38 9-13 15-4Z" fill="#ff714b"/>
+      <path d="M92 70l12 44 9-15 20-3Z" fill="#6035be"/>
+    </g></g><text x="150" y="190" fill="#19253b" font-size="26" font-family="sans-serif" text-anchor="middle" font-weight="600" letter-spacing="-.4">AnyHeap</text><text x="150" y="221" fill="#3b4a61" font-size="17" font-family="sans-serif" text-anchor="middle">Shared whiteboard</text><text x="150" y="266" fill="#59359a" font-size="15" font-family="sans-serif" text-anchor="middle" font-weight="500">React · TypeScript · WebSocket</text><g transform="translate(261 39)">
+            <circle r="18" fill="white" fill-opacity=".78"/>
+            <path d="M-6 6L6-6M-5-6H6V5" stroke="#59359a" stroke-width="2" fill="none"
+                  stroke-linecap="round" stroke-linejoin="round"/></g></svg>
