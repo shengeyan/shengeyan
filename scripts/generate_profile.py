@@ -19,12 +19,15 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'assets' / 'deep-space'
 BG, INK, SOFT, DIM, GOLD, VIOLET, LINE = '#f8faff', '#263653', '#536681', '#64748b', '#a15336', '#6d58a4', '#dce4f1'
-BLUE, MINT, CLOUD, LAVENDER = '#46679f', '#397b72', '#e7eef9', '#b9a9df'
+BLUE, CLOUD, LAVENDER = '#46679f', '#e7eef9', '#b9a9df'
 FEATURED = ['SSR-ResourceHub', 'AnyHeap', 'feishu-codex-local-agent']
 PROJECTS = [
-    ('SSR-ResourceHub', 'SSR × SEO', 'Vue / Nuxt / Nest', '用服务端渲染改善资源平台的搜索可见性。', 'A resource platform exploring SSR for SEO.'),
-    ('AnyHeap', 'REAL-TIME × COLLABORATION', 'React / TypeScript / WebSocket', '从拖拽画布到多人协同白板，两个版本可独立运行。', 'A canvas and its collaborative whiteboard remake.'),
-    ('Feishu Codex', 'FEISHU × CODEX', 'TypeScript / Bot', '在飞书对话中发起本地 Codex 开发任务。', 'Start local Codex tasks from Feishu chats.'),
+    ('SSR-ResourceHub', 'Vue  ·  Nuxt  ·  NestJS', '#eaf2ff', '#224e94',
+     '用服务端渲染，让搜索引擎更容易找到资源。', 'Server-rendered pages make resources easier to find.'),
+    ('AnyHeap', 'React  ·  TypeScript  ·  WebSocket', '#f2edff', '#59359a',
+     '在同一块白板上拖动素材，实时看到彼此的修改。', 'Move items together on a shared canvas in real time.'),
+    ('Feishu Codex', 'TypeScript  ·  Codex', '#e1f6ef', '#095f50',
+     '在飞书里发条消息，让本地 Codex 开始写代码。', 'Start a local Codex task with a message in Feishu.'),
 ]
 
 
@@ -101,11 +104,13 @@ def line(y, width=846, x=34):
     return f'<path d="M{x} {y}H{width-x}" stroke="{LINE}" fill="none"/>'
 
 
-def svg(name, width, height, title, content, desc=''):
+def svg(name, width, height, title, content, desc='', *, frame=True):
+    background = (f'<rect x=".5" y=".5" width="{width-1}" height="{height-1}" rx="16" '
+                  f'fill="{BG}" stroke="{LINE}"/>') if frame else ''
     markup = f'''<svg xmlns="http://www.w3.org/2000/svg" xmlns:xhtml="http://www.w3.org/1999/xhtml" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">
 <title id="title">{escape(title)}</title><desc id="desc">{escape(desc or title)}</desc>
 <style>text{{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans CJK SC','Microsoft YaHei',sans-serif}}.mono{{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}}.serif{{font-family:Georgia,'Times New Roman',serif}}</style>
-<rect x=".5" y=".5" width="{width-1}" height="{height-1}" rx="16" fill="{BG}" stroke="{LINE}"/>{content}</svg>'''
+{background}{content}</svg>'''
     ET.fromstring(markup)
     (OUT / (name + '.svg')).write_text(markup, encoding='utf-8')
 
@@ -298,22 +303,68 @@ def languages(data, lang, mobile=False):
     svg('languages-'+lang+('-mobile' if mobile else ''), w, h, title, content)
 
 
+# Each illustration uses a 144 × 128 canvas shared by both sizes and languages.
+PROJECT_ART = [
+    # A search lens over an indexed page.
+    '''<circle cx="68" cy="64" r="60" fill="#c9dfff"/>
+    <g transform="rotate(-10 64 63)">
+      <rect x="23" y="25" width="88" height="81" rx="12" fill="#2456ad"/>
+      <rect x="23" y="25" width="88" height="76" rx="12" fill="#fff"/>
+      <path d="M23 43v-6a12 12 0 0 1 12-12h64a12 12 0 0 1 12 12v6Z" fill="#4078e8"/>
+      <path d="M34 34h1m7 0h1m7 0h1" stroke="white" stroke-width="4" stroke-linecap="round"/>
+      <rect x="34" y="53" width="28" height="19" rx="4" fill="#ffca54"/>
+      <path d="M36 81h32m-32 9h21" stroke="#aecbff" stroke-width="5" stroke-linecap="round"/>
+    </g>
+    <path d="M108 89l21 19" stroke="#163f87" stroke-width="12" stroke-linecap="round"/>
+    <circle cx="94" cy="76" r="23" fill="#d6f4ff" stroke="#255dcd" stroke-width="8"/>
+    <path d="M82 74q2-9 11-10" fill="none" stroke="white" stroke-width="5" stroke-linecap="round"/>
+    <path d="M123 13q2 12 13 14-11 2-13 14-2-12-13-14 11-2 13-14" fill="#f6a500"/>''',
+    # Two collaborators moving shapes on a whiteboard.
+    '''<path d="M72 13C99-9 132 16 125 44c29 18 12 58-16 57-10 33-55 32-65 5C9 113-7 72 16 52 4 18 46-4 72 13" fill="#dfd1ff"/>
+    <g transform="rotate(7 72 64)">
+      <rect x="28" y="30" width="89" height="75" rx="13" fill="#9470e2"/>
+      <rect x="28" y="25" width="89" height="75" rx="13" fill="white"/>
+      <circle cx="87" cy="66" r="20" fill="#ff916d"/>
+      <path d="M40 78Q55 49 68 55t-8 15q-9 3 4-21" stroke="#7850cc" stroke-width="5" stroke-linecap="round" fill="none"/>
+    </g>
+    <g stroke="white" stroke-width="3" stroke-linejoin="round">
+      <path d="M13 12l10 38 9-13 15-4Z" fill="#ff714b"/>
+      <path d="M92 70l12 44 9-15 20-3Z" fill="#6035be"/>
+    </g>''',
+    # A chat bubble and a local terminal.
+    '''<rect x="16" y="9" width="112" height="110" rx="38" fill="#b5e9db" transform="rotate(-14 72 64)"/>
+    <g transform="rotate(-7 57 45)">
+      <path d="M26 15h56q14 0 14 14v27q0 14-14 14H48L24 86V70Q10 70 10 56V30Q10 15 26 15" fill="#118573"/>
+      <path d="M29 35h45M29 48h25" fill="none" stroke="white" stroke-width="6" stroke-linecap="round"/>
+    </g>
+    <g transform="rotate(7 92 81)">
+      <rect x="54" y="49" width="80" height="63" rx="13" fill="#174e4d"/>
+      <rect x="54" y="45" width="80" height="62" rx="13" fill="#fff"/>
+      <path d="M73 65l12 11-12 11m20 0h19" stroke="#147464" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    </g>
+    <path d="M117 9q2 13 14 15-12 2-14 15-2-13-14-15 12-2 14-15" fill="#efa300"/>''',
+]
+
+
 def projects(lang, mobile=False):
-    w,h=(440,215) if mobile else (846,205)
-    for i,(name,category,stack,cn,en) in enumerate(PROJECTS):
-        accent=[BLUE,VIOLET,MINT][i]
-        content=f'<rect x="1" y="19" width="4" height="{h-38}" rx="2" fill="{accent}" opacity=".65"/>'
-        content+=text(26,35,chr(65+i)+' / '+category,10,accent,extra='class="mono" letter-spacing=".7"')
-        content+=text(w-25,38,'↗',25,accent,extra='text-anchor="end"')
-        content+=text(26,88,name,30 if mobile else 36,extra='letter-spacing="-1"')
-        content+=text(26,127,cn if lang=='cn' else en,14 if mobile else 17,SOFT)
-        if not mobile:
-            for angle,color in [(-30,VIOLET),(35,BLUE)]:
-                content+=f'<ellipse cx="725" cy="96" rx="62" ry="30" transform="rotate({angle} 725 96)" fill="none" stroke="{color}" stroke-opacity=".48"/>'
-            content+=text(725,101,['SSR','SYNC','AI'][i],12,accent,extra='class="mono" text-anchor="middle"')
-        content+=line(h-52,w,26)
-        content+=text(26,h-23,stack,12,DIM,extra='class="mono"')
-        svg('project-'+str(i+1)+'-'+lang+('-mobile' if mobile else ''),w,h,name,content)
+    w, h = (440, 146) if mobile else (846, 156)
+    for i, (name, stack, surface, accent, cn, en) in enumerate(PROJECTS):
+        summary = cn if lang == 'cn' else en
+        art = 'translate(14 20) scale(.54)' if mobile else 'translate(20 14)'
+        x = 103 if mobile else 190
+        arrow_x, arrow_y = (w-40, 53) if mobile else (w-55, 78)
+        content = f'<rect y="4" width="{w}" height="{h-8}" rx="26" fill="{surface}"/>'
+        content += f'<g transform="{art}">{PROJECT_ART[i]}</g>'
+        content += text(x, 55 if mobile else 56, name, 25 if mobile else 29, '#1b2536',
+                        extra='font-weight="600" letter-spacing="-.6"')
+        content += text(22 if mobile else x, 117 if mobile else 88, summary, 16 if mobile else 17, '#37445a')
+        content += text(x, 80 if mobile else 121, stack, 14, accent, extra='font-weight="500"')
+        content += f'''<g transform="translate({arrow_x} {arrow_y})">
+        <circle r="{19 if mobile else 23}" fill="white" fill-opacity=".8"/>
+        <path d="M-7 7L7-7M-6-7H7V6" stroke="{accent}" stroke-width="2.2" fill="none"
+              stroke-linecap="round" stroke-linejoin="round"/></g>'''
+        svg(f'project-{i+1}-{lang}' + ('-mobile' if mobile else ''), w, h, name, content,
+            f'{summary} {stack}', frame=False)
 
 
 def footer(mobile=False):
