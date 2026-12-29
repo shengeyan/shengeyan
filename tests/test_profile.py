@@ -40,6 +40,29 @@ class ContributionStatistics(unittest.TestCase):
             module.projects('cn')
             self.assertTrue((module.OUT / 'tile-demo-cn.svg').exists())
 
+    def test_wave_preserves_each_day_and_animates_only_week_groups(self):
+        import xml.etree.ElementTree as ET
+
+        module = self.load()
+        weeks = [
+            {'contributionDays': [{'date': '2026-12-26', 'contributionCount': 0}]},
+            {'contributionDays': [{'date': '2026-12-27', 'contributionCount': 4},
+                                  {'date': '2026-12-28', 'contributionCount': 18}]},
+        ]
+        for width in (440, 846):
+            graph = ET.fromstring('<svg>' + module.wave_calendar(weeks, width, 220) + '</svg>')
+            self.assertIn('prefers-reduced-motion: no-preference', graph.findtext('style'))
+            groups = graph.findall('g[@class="wave"]')
+            self.assertEqual(len(groups), 2)
+            self.assertNotEqual(groups[0].get('style'), groups[1].get('style'))
+            for group, week in zip(reversed(groups), weeks):
+                cells = group.findall('use')
+                self.assertEqual(len(cells), len(week['contributionDays']))
+                for cell, day in zip(cells, week['contributionDays']):
+                    self.assertIn(day['date'], cell.findtext('title'))
+                    self.assertEqual(cell.get('href'), f"#tile-{day['contributionCount']}")
+            self.assertIn('id="tile-0"', module.wave_calendar(weeks[:1], width, 220))
+
     def test_no_activity_returns_zero_streaks(self):
         stats = self.load().streaks([
             {'date': '2026-10-18', 'contributionCount': 0},

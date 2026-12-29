@@ -27,32 +27,6 @@ jobs:
       - name: Verify contribution statistics
         run: python3 -m unittest discover -s tests -v
 
-      - name: Render lowlighter Metrics isocalendar
-        id: metrics
-        continue-on-error: true
-        uses: lowlighter/metrics@366f8b9dfe3a59656c67d5dcad9950f59c9bc96d
-        with:
-          user: shengeyan
-          token: ${{ secrets.METRICS_TOKEN || github.token }}
-          filename: metrics-calendar.svg
-          output_action: none
-          base: ''
-          plugin_isocalendar: yes
-          plugin_isocalendar_duration: full-year
-          config_timezone: Asia/Shanghai
-          config_animations: no
-          plugins_errors_fatal: yes
-
-      - name: Keep native Metrics geometry
-        if: steps.metrics.outcome == 'success'
-        run: cp /metrics_renders/metrics-calendar.svg assets/deep-space/metrics-source.svg
-
-      - name: Report Metrics fallback
-        if: steps.metrics.outcome != 'success'
-        run: |
-          echo '::warning::Native Metrics could not render. Public-data SVG statistics remain available. A scopeless METRICS_TOKEN can be added for native Metrics.'
-          rm -f assets/deep-space/metrics-source.svg
-
       - name: Refresh public data and Profile artwork
         env:
           GH_TOKEN: ${{ github.token }}

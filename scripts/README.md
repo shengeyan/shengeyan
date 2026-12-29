@@ -9,7 +9,7 @@ The workflow is scheduled daily at 01:00 UTC (09:00 Asia/Shanghai). It also runs
 - The annual atlas uses GitHub's rolling contribution calendar. Total contributions include more than commits. These numbers are not an all-branch commit log or a count of all private work. The 30-day chart and external streak card are no longer displayed.
 - Repository counts and stars cover public, owned, non-fork repositories. Language percentages are based on code bytes in the `FEATURED` repositories, not language proficiency. Keep this list in sync with the project links in both READMEs.
 - The snapshot contains aggregate activity and daily counts, not commit messages, hashes, authors or links. Both rendering modes strip legacy commit details and remove retired activity and trend files.
-- The pinned [lowlighter/metrics isocalendar](https://github.com/lowlighter/metrics/tree/master/source/plugins/isocalendar) supplies calendar geometry when available. Otherwise the script renders the public calendar itself. Use a scopeless `METRICS_TOKEN` if needed; do not add a personal token with private repository access.
+- The atlas renders one block per public calendar day directly from the snapshot. The height above the tile uses square-root scaling relative to the year's peak; color steps start at 1, 2, 4 and 8 contributions. Only the vertical position of each week moves, never its counts or column heights. Reduced-motion preferences, print and renderers without CSS animations get a still calendar. No third-party calendar renderer or separate token is needed.
 
 ## Layout and validation
 

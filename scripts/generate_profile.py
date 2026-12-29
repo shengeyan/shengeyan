@@ -196,29 +196,53 @@ def flow(lang, mobile=False):
     svg('flow-'+lang+('-mobile' if mobile else ''), w, 254, '正在探索 / Current focus', content)
 
 
-def native_calendar(width, y):
-    source = OUT / 'metrics-source.svg'
-    if not source.exists():
-        return None
-    tree = ET.parse(source).getroot()
-    for child in tree.iter():
-        if child.tag.endswith('}svg') and child is not tree and child.get('viewBox', '').startswith('0,0 480,'):
-            child.set('x', '22')
-            child.set('y', str(y-35))
-            child.set('width', str(width-44))
-            child.set('height', '150')
-            child.set('preserveAspectRatio', 'none')
-            child.attrib.pop('style', None)
-            palette = {'#ebedf0':CLOUD,'#161b22':CLOUD,'#9be9a8':'#c6d5ef','#0e4429':'#c6d5ef','#40c463':'#a9bde5','#006d32':'#a9bde5','#30a14e':'#a797cf','#26a641':'#a797cf','#216e39':BLUE,'#39d353':BLUE}
-            for node in child.iter():
-                if node.get('fill', '').lower() in palette:
-                    node.set('fill', palette[node.get('fill').lower()])
-                if node.get('id'):
-                    node.set('id', 'metrics-'+node.get('id'))
-                if 'url(#' in node.get('filter', ''):
-                    node.set('filter', node.get('filter').replace('url(#','url(#metrics-'))
-            return ET.tostring(child, encoding='unicode')
-    raise ValueError('Metrics output has no isocalendar SVG; refusing a malformed render')
+def wave_calendar(weeks, width, top):
+    """Animate the base and all faces together; never animate a day's count."""
+    mobile = width == 440
+    amplitude = 7 if mobile else 10
+    pitch = (width - 56) / (len(weeks) + 3.5)
+    depth = 6.4 if mobile else 7.7
+    slope = .45 if mobile else .67
+    # Draw distant weeks first. Painting by screen x would let the water
+    # behind a tall block cut into its visible faces.
+    columns = []
+    a, b, k = pitch * .86, pitch * .43, depth * .86
+    peak = max((d['contributionCount'] for week in weeks for d in week['contributionDays']), default=0)
+    style = f"""<style>
+    @keyframes ripple {{
+      0%,100% {{ transform: translateY({amplitude}px) }}
+      50% {{ transform: translateY(-{amplitude}px) }}
+    }}
+    @media screen and (prefers-reduced-motion: no-preference) {{
+      .wave {{ animation: ripple 5.6s cubic-bezier(.37,0,.63,1) infinite }}
+    }}
+    </style>"""
+    # Reuse one solid tile per distinct value, including the quiet water surface.
+    shapes = {}
+    for wi in reversed(range(len(weeks))):
+        cells = []
+        for day in weeks[wi]['contributionDays']:
+            di = (date.fromisoformat(day['date']).weekday() + 1) % 7
+            count = day['contributionCount']
+            if count not in shapes:
+                lift = 34 * math.sqrt(count / peak) if count else 0
+                z = 3 + lift
+                color = ('#15356c' if count >= 8 else '#244d94' if count >= 4 else
+                         '#3867b3' if count >= 2 else '#5a86cb' if count else '#dae7fa')
+                shapes[count] = f'''<g id="tile-{count}" fill="{color}">
+                <path d="M0 0l{b:.2f} {k:.2f} {a:.2f} {-slope}v{-z:.2f}L0 {-z:.2f}Z"/>
+                <path d="M0 0l{b:.2f} {k:.2f}v{-z:.2f}L0 {-z:.2f}Z" fill="#183a73" opacity=".22"/>
+                <path d="M{b:.2f} {k:.2f}l{a:.2f} {-slope}v{-z:.2f}l{-a:.2f} {slope}Z" fill="#183a73" opacity=".1"/>
+                <path d="M0 {-z:.2f}l{a:.2f} {-slope} {b:.2f} {k:.2f} {-a:.2f} {slope}Z"/>
+                </g>'''
+            x = 28 + (wi + di / 2) * pitch
+            y = top + 111 - wi * slope + di * depth
+            label = f"{day['date']}: {count} contribution{'s' if count != 1 else ''}"
+            cells.append(f'<use x="{x:.2f}" y="{y:.2f}" href="#tile-{count}"><title>{label}</title></use>')
+        # A 28-week wavelength, starting mid-cycle so the entire surface moves immediately.
+        delay = (wi % 28) * .2 - 5.6
+        columns.append(f'<g class="wave" style="animation-delay:{delay:.1f}s">{"".join(cells)}</g>')
+    return style + '<defs>' + ''.join(shapes.values()) + '</defs>' + '\n'.join(columns)
 
 
 def atlas(data, mobile=False):
@@ -240,25 +264,10 @@ def atlas(data, mobile=False):
     top = 283 if mobile else 220
     content += line(top-17,w,28)
     content += text(28, top+30, cal['totalContributions'], 50, BLUE, extra='class="serif"')
-    content += text(113, top+7, 'CONTRIBUTIONS', 12, extra='class="mono"')
-    content += text(113, top+30, 'PAST YEAR / 过去一年', 11, SOFT, extra='class="mono"')
-    native = native_calendar(w, top+80)
-    if native:
-        content += native
-    else:
-        unit = (w-64)/56.5
-        for wi, week in enumerate(cal['weeks']):
-            for di, d in enumerate(week['contributionDays']):
-                c = d['contributionCount']
-                x, y = 24+wi*unit+di*unit*.48, top+118-wi*unit*.085+di*unit*.57
-                a,b,k=unit*.83,unit*.4,unit*.47
-                z=0 if not c else 7+math.sqrt(c)*8
-                color=BLUE if c>=8 else '#a797cf' if c>=4 else '#a9bde5' if c else CLOUD
-                faces=[([(x,y-z),(x+a,y-z-unit*.085),(x+a,y-unit*.085),(x,y)],.45), ([(x+a,y-z-unit*.085),(x+a+b,y-z+k-unit*.085),(x+a+b,y+k-unit*.085),(x+a,y-unit*.085)],.65)] if c else []
-                faces.append(([(x,y-z),(x+a,y-z-unit*.085),(x+a+b,y-z+k-unit*.085),(x+b,y-z+k)],1))
-                for points, opacity in faces:
-                    coords=' '.join(f'{px:.2f},{py:.2f}' for px,py in points)
-                    content += f'<polygon points="{coords}" fill="{color}" opacity="{opacity}"/>'
+    label_x = 28 + max(85, 27 * len(str(cal['totalContributions'])) + 14)
+    content += text(label_x, top+7, 'CONTRIBUTIONS', 12, extra='class="mono"')
+    content += text(label_x, top+30, 'PAST YEAR / 过去一年', 11, SOFT, extra='class="mono"')
+    content += wave_calendar(cal['weeks'], w, top)
     row = top+210
     content += line(row-27,w,28)
     values=[(cc['totalCommitContributions'],'COMMITS'),(cc['totalPullRequestContributions'],'PULL REQUESTS'),(cc['totalIssueContributions'],'ISSUES'),(stats['active'],'ACTIVE DAYS')]
