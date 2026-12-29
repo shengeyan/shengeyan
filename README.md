@@ -52,8 +52,8 @@
 ## 03 / 公开贡献
 
 <picture>
-  <source media="(max-width: 600px)" srcset="./assets/deep-space/atlas-mobile.svg?v=wave-1" />
-  <img src="./assets/deep-space/atlas.svg?v=wave-1" alt="过去一年的 GitHub 公开贡献、活跃天数和仓库统计" width="100%" />
+  <source media="(max-width: 600px)" srcset="./assets/deep-space/atlas-wave-mobile.svg" />
+  <img src="./assets/deep-space/atlas-wave.svg" alt="过去一年的 GitHub 公开贡献、活跃天数和仓库统计" width="100%" />
 </picture>
 
 <sub>每日更新，按 GitHub 公开贡献日历统计，包含符合条件的提交、Issue 和 PR，不代表所有仓库的提交总数。<a href="https://docs.github.com/zh/account-and-profile/reference/profile-contributions-reference">统计规则</a></sub>

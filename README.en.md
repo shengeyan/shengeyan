@@ -52,8 +52,8 @@ Hi, I'm **ShenGeYan**, a computer science student at Chongqing University of Tec
 ## 03 / Public contributions
 
 <picture>
-  <source media="(max-width: 600px)" srcset="./assets/deep-space/atlas-mobile.svg?v=wave-1" />
-  <img src="./assets/deep-space/atlas.svg?v=wave-1" alt="Public GitHub contributions, active days and repository statistics for the past year" width="100%" />
+  <source media="(max-width: 600px)" srcset="./assets/deep-space/atlas-wave-mobile.svg" />
+  <img src="./assets/deep-space/atlas-wave.svg" alt="Public GitHub contributions, active days and repository statistics for the past year" width="100%" />
 </picture>
 
 <sub>Updated daily from GitHub’s public contribution calendar. It counts eligible commits, issues and pull requests, not every commit across all repositories. <a href="https://docs.github.com/en/account-and-profile/reference/profile-contributions-reference">How GitHub counts contributions</a></sub>

@@ -277,7 +277,7 @@ def atlas(data, mobile=False):
         content += text(x,row+34,label,9,SOFT,extra='class="mono"')
     content += text(28,row+66,f"CURRENT STREAK  {stats['current']}d    BEST THIS YEAR  {stats['longest']}d",11,SOFT,extra='class="mono"')
     content += text(28,h-25,'GitHub contribution calendar · updated '+data['updated'],10,DIM,extra='class="mono"')
-    svg('atlas-mobile' if mobile else 'atlas',w,h,'贡献星图 / 过去一年贡献与提交',content, f"{cal['totalContributions']} contributions; {cc['totalCommitContributions']} commits; {stats['active']} active days. Commit counts use GitHub's contribution rules, not all-branch lifetime totals.")
+    svg('atlas-wave-mobile' if mobile else 'atlas-wave',w,h,'贡献星图 / 过去一年贡献与提交',content, f"{cal['totalContributions']} contributions; {cc['totalCommitContributions']} commits; {stats['active']} active days. Commit counts use GitHub's contribution rules, not all-branch lifetime totals.")
 
 
 def languages(data, lang, mobile=False):
